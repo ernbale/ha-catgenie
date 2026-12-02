@@ -44,29 +44,67 @@
   },
   "entity": {
     "binary_sensor": {
-      "connected": { "name": "Connected" },
-      "status": { "name": "Status" },
-      "problem": { "name": "Problem" },
-      "sani_low": { "name": "SaniSolution low" },
-      "occupancy": { "name": "Cat detected" },
-      "heater_fault": { "name": "Heater fault" },
-      "fan_shutter": { "name": "Fan shutter" },
-      "operation_error": { "name": "Operation error" },
-      "network_type": { "name": "Network type" }
+      "connected": {
+        "name": "Connected"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "problem": {
+        "name": "Problem"
+      },
+      "sani_low": {
+        "name": "SaniSolution low"
+      },
+      "occupancy": {
+        "name": "Cat detected"
+      },
+      "heater_fault": {
+        "name": "Heater fault"
+      },
+      "fan_shutter": {
+        "name": "Fan shutter"
+      },
+      "operation_error": {
+        "name": "Operation error"
+      },
+      "network_type": {
+        "name": "Network type"
+      }
     },
     "button": {
-      "start_clean": { "name": "Start clean" },
-      "start_special_clean": { "name": "Start special clean" },
-      "pause_clean": { "name": "Pause clean" },
-      "resume_clean": { "name": "Resume clean" },
-      "stop_clean": { "name": "Stop clean" },
-      "refresh": { "name": "Refresh" }
+      "start_clean": {
+        "name": "Start clean"
+      },
+      "start_special_clean": {
+        "name": "Start special clean"
+      },
+      "pause_clean": {
+        "name": "Pause clean"
+      },
+      "resume_clean": {
+        "name": "Resume clean"
+      },
+      "stop_clean": {
+        "name": "Stop clean"
+      },
+      "refresh": {
+        "name": "Refresh"
+      }
     },
     "number": {
-      "volume_level": { "name": "Volume level" },
-      "cat_delay": { "name": "Cat activation delay" },
-      "cat_sensitivity": { "name": "Cat sensitivity" },
-      "auto_lock_delay": { "name": "Panel lock delay" }
+      "volume_level": {
+        "name": "Volume level"
+      },
+      "cat_delay": {
+        "name": "Cat activation delay"
+      },
+      "cat_sensitivity": {
+        "name": "Cat sensitivity"
+      },
+      "auto_lock_delay": {
+        "name": "Panel lock delay"
+      }
     },
     "select": {
       "cleaning_mode": {
@@ -89,22 +127,50 @@
           "special_cleaning": "Special cleaning"
         }
       },
-      "sani_solution": { "name": "Sani-solution remaining" },
-      "clean_progress": { "name": "Clean progress" },
-      "last_clean": { "name": "Last clean" },
-      "schedule": { "name": "Schedule" },
-      "do_not_disturb": { "name": "Do not disturb" },
-      "total_cycles": { "name": "Total cycles" },
-      "cartridge_capacity": { "name": "Cartridge capacity" },
-      "last_visit": { "name": "Last visit" },
-      "visits_today": { "name": "Visits today" },
-      "cycles_today": { "name": "Cycles today" }
+      "sani_solution": {
+        "name": "Sani-solution remaining"
+      },
+      "clean_progress": {
+        "name": "Clean progress"
+      },
+      "last_clean": {
+        "name": "Last clean"
+      },
+      "schedule": {
+        "name": "Schedule"
+      },
+      "do_not_disturb": {
+        "name": "Do not disturb"
+      },
+      "total_cycles": {
+        "name": "Total cycles"
+      },
+      "cartridge_capacity": {
+        "name": "Cartridge capacity"
+      },
+      "last_visit": {
+        "name": "Last visit"
+      },
+      "visits_today": {
+        "name": "Visits today"
+      },
+      "cycles_today": {
+        "name": "Cycles today"
+      }
     },
     "switch": {
-      "child_lock": { "name": "Child lock" },
-      "extra_dry": { "name": "Extra dry" },
-      "extra_wash": { "name": "4-wash cycle" },
-      "extra_shake": { "name": "Arm shake" }
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "extra_dry": {
+        "name": "Extra dry"
+      },
+      "extra_wash": {
+        "name": "4-wash cycle"
+      },
+      "extra_shake": {
+        "name": "Arm shake"
+      }
     }
   },
   "exceptions": {
@@ -126,26 +192,50 @@
       "name": "Set cleaning schedule",
       "description": "Sets up to 8 cleaning times (local time, at least 2 hours apart).",
       "fields": {
-        "device_id": { "name": "CatGenie", "description": "The CatGenie to change." },
-        "times": { "name": "Times", "description": "List of local times, for example [\"08:00\", \"20:00\"]." },
-        "activate": { "name": "Switch to time activation", "description": "Also set the cleaning mode to time activation." }
+        "device_id": {
+          "name": "CatGenie",
+          "description": "The CatGenie to change."
+        },
+        "times": {
+          "name": "Times",
+          "description": "List of local times, for example [\"08:00\", \"20:00\"]."
+        },
+        "activate": {
+          "name": "Switch to time activation",
+          "description": "Also set the cleaning mode to time activation."
+        }
       }
     },
     "set_do_not_disturb": {
       "name": "Set do not disturb",
       "description": "Sets the quiet window (local time, at most 10 hours). Cat activation will not start a cycle during it.",
       "fields": {
-        "device_id": { "name": "CatGenie", "description": "The CatGenie to change." },
-        "start": { "name": "Start", "description": "When the quiet window starts." },
-        "end": { "name": "End", "description": "When the quiet window ends." }
+        "device_id": {
+          "name": "CatGenie",
+          "description": "The CatGenie to change."
+        },
+        "start": {
+          "name": "Start",
+          "description": "When the quiet window starts."
+        },
+        "end": {
+          "name": "End",
+          "description": "When the quiet window ends."
+        }
       }
     },
     "set_configuration": {
       "name": "Set raw configuration",
       "description": "Advanced: merges keys into the device configuration and sends it, as the app does.",
       "fields": {
-        "device_id": { "name": "CatGenie", "description": "The CatGenie to change." },
-        "configuration": { "name": "Configuration", "description": "Keys to change, for example {\"catSense\": 16}." }
+        "device_id": {
+          "name": "CatGenie",
+          "description": "The CatGenie to change."
+        },
+        "configuration": {
+          "name": "Configuration",
+          "description": "Keys to change, for example catSense set to 16."
+        }
       }
     }
   }

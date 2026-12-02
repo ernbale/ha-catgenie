@@ -234,7 +234,7 @@
         },
         "configuration": {
           "name": "Configurazione",
-          "description": "Chiavi da cambiare, per esempio {\"catSense\": 16}."
+          "description": "Chiavi da cambiare, per esempio catSense a 16."
         }
       }
     }
