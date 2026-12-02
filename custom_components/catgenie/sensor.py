@@ -83,6 +83,16 @@ def _cycles(activity: Activity, genie: CatGenie) -> list[datetime]:
     return activity.cycles(genie.manufacturer_id, genie.mac)
 
 
+def _cycle_attrs(activity: Activity, genie: CatGenie) -> dict[str, Any]:
+    records = activity.cycle_records(genie.manufacturer_id, genie.mac)
+    return {
+        "recent_cycles": [
+            {"time": dt_util.as_local(moment).isoformat(), "aborted": aborted}
+            for moment, aborted in reversed(records[-10:])
+        ]
+    }
+
+
 def _visit_attrs(activity: Activity, genie: CatGenie) -> dict[str, Any]:
     visits = _visits(activity, genie)
     attrs: dict[str, Any] = {}
@@ -181,6 +191,7 @@ ACTIVITY_SENSORS: tuple[CatGenieActivitySensorDescription, ...] = (
         native_unit_of_measurement="cycles",
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda a, g: _today(_cycles(a, g)),
+        attributes_fn=_cycle_attrs,
     ),
 )
 

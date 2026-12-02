@@ -339,6 +339,18 @@ class Activity:
             )
         return sorted(out, key=lambda v: v.time)
 
+    def cycle_records(
+        self, manufacturer_id: str, mac: str | None = None
+    ) -> list[tuple[datetime, bool]]:
+        """(end time, aborted) of each cleaning cycle on this unit, oldest first."""
+        out = []
+        for item in self._records("flushResponses", manufacturer_id, mac):
+            if (moment := _event_time(item, "rtcEnd")) is None:
+                continue
+            fields = item.get("fields") if isinstance(item.get("fields"), dict) else {}
+            out.append((moment, bool(fields.get("aborted"))))
+        return sorted(out, key=lambda pair: pair[0])
+
     def cycles(self, manufacturer_id: str, mac: str | None = None) -> list[datetime]:
         """End times of cleaning cycles on this unit, oldest first."""
         out = [

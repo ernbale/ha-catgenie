@@ -57,7 +57,9 @@ async def test_states(hass, mock_client, config_entry) -> None:
     assert hass.states.get(_eid(hass, "sensor", "total_cycles")).state == "1234"
     # visit history: 2 today on this unit, the OTHER unit's visit ignored
     assert hass.states.get(_eid(hass, "sensor", "visits_today")).state == "2"
-    assert hass.states.get(_eid(hass, "sensor", "cycles_today")).state == "1"
+    cycles = hass.states.get(_eid(hass, "sensor", "cycles_today"))
+    assert cycles.state == "1"
+    assert cycles.attributes["recent_cycles"][0]["aborted"] is False
     last = hass.states.get(_eid(hass, "sensor", "last_visit"))
     assert last.state not in ("unknown", "unavailable")
     assert last.attributes["duration_seconds"] == 35
