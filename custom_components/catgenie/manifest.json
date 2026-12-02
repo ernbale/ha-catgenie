@@ -1,0 +1,14 @@
+{
+  "domain": "catgenie",
+  "name": "CatGenie",
+  "codeowners": ["@ernbale"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/ernbale/ha-catgenie",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/ernbale/ha-catgenie/issues",
+  "loggers": ["custom_components.catgenie", "curl_cffi"],
+  "requirements": ["curl-cffi>=0.7"],
+  "version": "1.0.0"
+}

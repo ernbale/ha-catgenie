@@ -1,0 +1,242 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Inserisci il numero di telefono che usi nell'app CatGenie. Riceverai un codice via SMS.",
+        "data": {
+          "country_code": "Prefisso internazionale",
+          "phone": "Numero di telefono"
+        },
+        "data_description": {
+          "country_code": "Per esempio 39 per l'Italia.",
+          "phone": "Senza il prefisso internazionale."
+        }
+      },
+      "code": {
+        "description": "Inserisci il codice arrivato via SMS al {phone}.",
+        "data": {
+          "code": "Codice di verifica"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "Il codice non è stato accettato. Scade dopo pochi minuti: torna indietro e chiedine uno nuovo.",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_account%]",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]",
+      "wrong_account": "Questo numero appartiene a un altro account CatGenie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Intervallo di lettura (secondi)"
+        },
+        "data_description": {
+          "scan_interval": "Durante un ciclo di pulizia la lettura avviene comunque ogni 10 secondi."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": {
+        "name": "Connessa"
+      },
+      "status": {
+        "name": "In funzione"
+      },
+      "problem": {
+        "name": "Problema"
+      },
+      "sani_low": {
+        "name": "SaniSolution in esaurimento"
+      },
+      "occupancy": {
+        "name": "Gatto rilevato"
+      },
+      "heater_fault": {
+        "name": "Guasto riscaldatore"
+      },
+      "fan_shutter": {
+        "name": "Serranda ventola"
+      },
+      "operation_error": {
+        "name": "Errore di funzionamento"
+      },
+      "network_type": {
+        "name": "Tipo di rete"
+      }
+    },
+    "button": {
+      "start_clean": {
+        "name": "Avvia pulizia"
+      },
+      "start_special_clean": {
+        "name": "Avvia ciclo speciale"
+      },
+      "pause_clean": {
+        "name": "Metti in pausa"
+      },
+      "resume_clean": {
+        "name": "Riprendi pulizia"
+      },
+      "stop_clean": {
+        "name": "Ferma pulizia"
+      },
+      "refresh": {
+        "name": "Aggiorna"
+      }
+    },
+    "number": {
+      "volume_level": {
+        "name": "Volume"
+      },
+      "cat_delay": {
+        "name": "Attesa dopo il gatto"
+      },
+      "cat_sensitivity": {
+        "name": "Sensibilità sensore gatto"
+      },
+      "auto_lock_delay": {
+        "name": "Blocco pannello dopo"
+      }
+    },
+    "select": {
+      "cleaning_mode": {
+        "name": "Modalità di pulizia",
+        "state": {
+          "automatic": "Con il gatto",
+          "scheduled": "A orari",
+          "manual": "Manuale"
+        }
+      }
+    },
+    "sensor": {
+      "state": {
+        "name": "Stato del ciclo",
+        "state": {
+          "idle": "Ferma",
+          "cleaning": "In pulizia",
+          "paused": "In pausa",
+          "cancelled": "Annullata",
+          "special_cleaning": "Ciclo speciale"
+        }
+      },
+      "sani_solution": {
+        "name": "SaniSolution rimasta"
+      },
+      "clean_progress": {
+        "name": "Avanzamento pulizia"
+      },
+      "last_clean": {
+        "name": "Ultima pulizia"
+      },
+      "schedule": {
+        "name": "Orari di pulizia"
+      },
+      "do_not_disturb": {
+        "name": "Non disturbare"
+      },
+      "total_cycles": {
+        "name": "Cicli totali"
+      },
+      "cartridge_capacity": {
+        "name": "Capacità cartuccia"
+      },
+      "last_visit": {
+        "name": "Ultima visita"
+      },
+      "visits_today": {
+        "name": "Visite oggi"
+      },
+      "cycles_today": {
+        "name": "Pulizie oggi"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Blocco bambini"
+      },
+      "extra_dry": {
+        "name": "Asciugatura extra"
+      },
+      "extra_wash": {
+        "name": "Ciclo a 4 lavaggi"
+      },
+      "extra_shake": {
+        "name": "Scuotimento braccio"
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_failed": {
+      "message": "L'accesso a CatGenie non è più valido. Accedi di nuovo."
+    },
+    "communication_error": {
+      "message": "Errore di comunicazione con il cloud CatGenie: {error}"
+    },
+    "command_failed": {
+      "message": "Il cloud CatGenie ha rifiutato il comando: {error}"
+    },
+    "unknown_device": {
+      "message": "Questo dispositivo non è una CatGenie caricata."
+    }
+  },
+  "services": {
+    "set_schedule": {
+      "name": "Imposta orari di pulizia",
+      "description": "Imposta fino a 8 orari di pulizia (ora locale, distanti almeno 2 ore).",
+      "fields": {
+        "device_id": {
+          "name": "CatGenie",
+          "description": "La CatGenie da modificare."
+        },
+        "times": {
+          "name": "Orari",
+          "description": "Elenco di orari locali, per esempio [\"08:00\", \"20:00\"]."
+        },
+        "activate": {
+          "name": "Passa alla modalità a orari",
+          "description": "Imposta anche la modalità di pulizia a orari."
+        }
+      }
+    },
+    "set_do_not_disturb": {
+      "name": "Imposta non disturbare",
+      "description": "Imposta la fascia di silenzio (ora locale, al massimo 10 ore). In quella fascia il gatto non fa partire la pulizia.",
+      "fields": {
+        "device_id": {
+          "name": "CatGenie",
+          "description": "La CatGenie da modificare."
+        },
+        "start": {
+          "name": "Inizio",
+          "description": "Quando inizia la fascia di silenzio."
+        },
+        "end": {
+          "name": "Fine",
+          "description": "Quando finisce la fascia di silenzio."
+        }
+      }
+    },
+    "set_configuration": {
+      "name": "Imposta configurazione grezza",
+      "description": "Avanzato: unisce delle chiavi alla configurazione della lettiera e la invia, come fa l'app.",
+      "fields": {
+        "device_id": {
+          "name": "CatGenie",
+          "description": "La CatGenie da modificare."
+        },
+        "configuration": {
+          "name": "Configurazione",
+          "description": "Chiavi da cambiare, per esempio {\"catSense\": 16}."
+        }
+      }
+    }
+  }
+}
