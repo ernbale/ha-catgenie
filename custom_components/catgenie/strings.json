@@ -193,6 +193,9 @@
     },
     "unknown_device": {
       "message": "That device is not a loaded CatGenie."
+    },
+    "not_now": {
+      "message": "Not possible right now: the cycle is in a different state."
     }
   },
   "services": {

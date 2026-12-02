@@ -127,6 +127,10 @@ class CatGenie:
         return self.state_code in ACTIVE_STATES
 
     @property
+    def is_paused(self) -> bool:
+        return self.state_code == CleaningState.SUSPENDED
+
+    @property
     def progress(self) -> int | None:
         """Cycle progress 0-100; None when no cycle is running (cloud sends 255)."""
         try:

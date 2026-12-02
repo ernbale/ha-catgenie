@@ -84,17 +84,47 @@ async def test_cleaning_states(hass, mock_client, config_entry, thing) -> None:
     assert hass.states.get(_eid(hass, "sensor", "state")).state == "special_cleaning"
 
 
-async def test_buttons_send_app_states(hass, mock_client, config_entry) -> None:
+async def _press(hass, key) -> None:
+    await hass.services.async_call(
+        "button", "press", {"entity_id": _eid(hass, "button", key)}, blocking=True
+    )
+
+
+def _avail(hass, key) -> bool:
+    return hass.states.get(_eid(hass, "button", key)).state != "unavailable"
+
+
+async def test_buttons_when_idle(hass, mock_client, config_entry) -> None:
     await _setup(hass, config_entry)
-    for key, state in (
-        ("start_clean", 1), ("start_special_clean", 129), ("pause_clean", 2),
-        ("resume_clean", 3), ("stop_clean", 4),
-    ):
+    assert _avail(hass, "start_clean") and _avail(hass, "start_special_clean")
+    assert not _avail(hass, "pause_clean")
+    assert not _avail(hass, "resume_clean")
+    assert not _avail(hass, "stop_clean")
+    for key, state in (("start_clean", 1), ("start_special_clean", 129)):
         mock_client.set_operation.reset_mock()
-        await hass.services.async_call(
-            "button", "press", {"entity_id": _eid(hass, "button", key)}, blocking=True
-        )
+        await _press(hass, key)
         mock_client.set_operation.assert_awaited_once_with(MID, state)
+
+
+async def test_buttons_while_cleaning(hass, mock_client, config_entry, thing) -> None:
+    thing["operationStatus"] = {"state": 1, "progress": 30}
+    await _setup(hass, config_entry)
+    assert not _avail(hass, "start_clean") and not _avail(hass, "start_special_clean")
+    assert _avail(hass, "pause_clean") and _avail(hass, "stop_clean")
+    assert not _avail(hass, "resume_clean")
+    for key, state in (("pause_clean", 2), ("stop_clean", 4)):
+        mock_client.set_operation.reset_mock()
+        await _press(hass, key)
+        mock_client.set_operation.assert_awaited_once_with(MID, state)
+
+
+async def test_buttons_while_paused(hass, mock_client, config_entry, thing) -> None:
+    thing["operationStatus"] = {"state": 2, "progress": 30}
+    await _setup(hass, config_entry)
+    assert _avail(hass, "resume_clean") and _avail(hass, "stop_clean")
+    assert not _avail(hass, "pause_clean") and not _avail(hass, "start_clean")
+    await _press(hass, "resume_clean")
+    mock_client.set_operation.assert_awaited_once_with(MID, 3)
 
 
 async def test_cleaning_mode_writes_whole_configuration(hass, mock_client, config_entry) -> None:

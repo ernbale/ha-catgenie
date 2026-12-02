@@ -10,5 +10,5 @@
   "issue_tracker": "https://github.com/ernbale/ha-catgenie/issues",
   "loggers": ["custom_components.catgenie", "curl_cffi"],
   "requirements": ["curl-cffi>=0.7"],
-  "version": "1.0.3"
+  "version": "1.0.4"
 }

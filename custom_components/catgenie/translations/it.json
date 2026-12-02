@@ -193,6 +193,9 @@
     },
     "unknown_device": {
       "message": "Questo dispositivo non è una CatGenie caricata."
+    },
+    "not_now": {
+      "message": "Adesso non si può: la pulizia è in un altro stato."
     }
   },
   "services": {
