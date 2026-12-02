@@ -8,12 +8,13 @@ It brings together the best parts of the four community integrations (see [Credi
 
 | Type | Entities |
 |---|---|
-| Sensor | Cycle state · SaniSolution remaining · Clean progress · Last clean · **Last visit** (with the duration and the last 10 visits) · **Visits today** · **Cycles today** · Schedule · Do not disturb · Total cycles · Cartridge capacity |
+| Sensor | Cycle state · SaniSolution remaining · Clean progress · Last clean · **Last visit** (with the duration and the last 10 visits) · **Visits today** · **Cycles today** (with the last 10 cycles) · Schedule · Do not disturb · Total cycles · Cartridge capacity |
 | Binary sensor | Connected · Status (cleaning) · Problem · SaniSolution low (≤ 30, as in the app) · Cat detected · diagnostics |
 | Button | Start clean · Start special clean · Pause · Resume · Stop · Refresh |
 | Select | Cleaning mode: cat activation / time activation / manual |
 | Switch | Child lock · Extra dry · 4-wash cycle · Arm shake |
 | Number | Volume · Cat activation delay · Cat sensitivity · Panel lock delay |
+| Time | Do not disturb from · Do not disturb until (local time; cat activation won't start a cycle in between) |
 
 Actions: `catgenie.set_schedule`, `catgenie.set_do_not_disturb`, `catgenie.set_configuration`.
 

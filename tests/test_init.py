@@ -142,3 +142,17 @@ async def test_unload(hass, mock_client, config_entry) -> None:
     await _setup(hass, config_entry)
     assert await hass.config_entries.async_unload(config_entry.entry_id)
     mock_client.async_close.assert_awaited()
+
+
+async def test_do_not_disturb_times(hass, mock_client, config_entry) -> None:
+    await hass.config.async_set_time_zone("Europe/Rome")
+    await _setup(hass, config_entry)
+    start = hass.states.get(_eid(hass, "time", "dnd_start"))
+    assert start.state in ("22:00:00", "23:00:00")  # 21:00 UTC, CET or CEST
+    await hass.services.async_call(
+        "time", "set_value",
+        {"entity_id": _eid(hass, "time", "dnd_end"), "time": "07:30:00"}, blocking=True,
+    )
+    cfg = mock_client.set_configuration.await_args.args[1]
+    assert cfg["dndTo"] in ("06:30:00", "05:30:00")
+    assert cfg["dndFrom"] == "21:00:00"

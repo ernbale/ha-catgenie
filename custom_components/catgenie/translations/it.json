@@ -171,6 +171,14 @@
       "extra_shake": {
         "name": "Scuotimento braccio"
       }
+    },
+    "time": {
+      "dnd_start": {
+        "name": "Non disturbare dalle"
+      },
+      "dnd_end": {
+        "name": "Non disturbare fino alle"
+      }
     }
   },
   "exceptions": {

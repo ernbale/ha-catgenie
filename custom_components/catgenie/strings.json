@@ -171,6 +171,14 @@
       "extra_shake": {
         "name": "Arm shake"
       }
+    },
+    "time": {
+      "dnd_start": {
+        "name": "Do not disturb from"
+      },
+      "dnd_end": {
+        "name": "Do not disturb until"
+      }
     }
   },
   "exceptions": {
